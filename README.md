@@ -1,44 +1,27 @@
-# CiteCheck (v1.0.2)
+# CiteCheck
 
-**Yerel Öncelikli (Local-First) Akademik Kaynakça ve Atıf Doğrulama Uygulaması**  
-*Local, evidence-based reference & citation verification for `.docx`, `.md`, `.bib`, and `.ris`.*
+[![Latest Release](https://img.shields.io/github/v/release/meridian-research-tools/citecheck?label=Download&color=blue)](https://github.com/meridian-research-tools/citecheck/releases/latest)
+[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-green.svg)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-lightgrey.svg)](https://github.com/meridian-research-tools/citecheck/releases/latest)
 
-- **Publisher:** Meridian Suite
-- **Copyright:** Copyright (C) 2026 Meridian Suite Contributors
-- **License:** GNU General Public License v3.0 or later (`GPL-3.0-or-later`) — see [LICENSE](LICENSE).
+**CiteCheck** is a lightweight, local-first desktop application for checking and verifying academic citations and references. Built with Tauri and Rust, it runs offline on your machine without uploading your manuscripts to external servers.
 
----
+## Download (Windows x64)
 
-## 1. Vizyon ve İlkeler
+👉 **[Download CiteCheck v1.0.2 Installer (.exe)](https://github.com/meridian-research-tools/citecheck/releases/latest)**
 
-- **Tamamen Ücretsiz ve Açık Kaynak (`GPL-3.0-or-later`):** Abonelik, lisans anahtarı, ödeme duvarı, hesap açma veya telemetri içermez.
-- **Yargı Değil, Kanıt:** Uygulama hiçbir zaman *"Bu atıf sahtedir"* veya *"Yapay zekâ uydurmasıdır"* hükmü vermez. Yalnızca doğrulanabilir inceleme sinyalleri üretir:
-  - `Verified` (Doğrulandı)
-  - `DOI Not Found` (DOI Bulunamadı)
-  - `Metadata Mismatch` (Metadata Uyuşmazlığı)
-  - `Retracted` (Geri Çekilmiş — Retraction Watch / Crossref / OpenAlex / PubMed)
-  - `Unverified` (Doğrulanamadı — *"Uluslararası dizinlerde bulunamadı — manuel kontrol önerilir"*)
-  - `Early View Year Difference` (Erken Görünüm Yıl Farkı — `published-online` vs `published-print`)
-  - `In-Text / Reference Mismatch` (Metin İçi ↔ Kaynakça Eksikleri)
-- **Salt Okunur Güvenlik:** Kullanıcının orijinal `.docx` veya `.md` dosyasını asla değiştirmez; yalnızca okur ve raporlar.
-- **KVKK ve Veri Minimizasyonu:** Belgenin tam metni, dosya yolu veya yazar kimliği asla dışarı gönderilmez. Yalnızca ayrıştırılmış DOI veya bibliyografik `başlık / ilk yazar soyadı / yıl` sorgusu doğrudan kullanıcının bilgisayarından **Crossref**, **OpenAlex**, **PubMed (NCBI E-utilities)** ve **DataCite** açık API'lerine gider. Hiçbir sağlayıcıdan özet (`abstract`) veya tam metin PDF çekilmez.
+* **No Administrator rights required:** Installs cleanly in per-user (`currentUser`) mode.
+* **Clean uninstall:** Standard Windows *Apps & Features* removal (preserves user data by default).
 
----
+## Security & Windows SmartScreen
 
-## 2. Derleme ve Test Komutları
+Because CiteCheck is an independent open-source project without a commercial code-signing certificate yet, Windows SmartScreen may show a *"Windows protected your PC"* prompt on first run. Click **More info** → **Run anyway** to continue.
 
-```powershell
-# Arayüz tip denetimi ve birim testleri
-pnpm check
-pnpm test
+* **SHA-256 (`CiteCheck_1.0.2_x64-setup.exe`):**
+  `7F735CF28CD63A992CB89830B212733BA2C6DE084A1C41B13781F114D65EB996`
+* **VirusTotal:** [67/68 clean scan report](https://www.virustotal.com/gui/file/7f735cf28cd63a992cb89830b212733ba2c6de084a1c41b13781f114d65eb996) *(Single SecureAge flag is a known static-ML false positive on unsigned NSIS installers.)*
 
-# Tüm Rust çalışma alanı birim ve entegrasyon testleri
-cargo test --workspace
+## License
 
-# Windows x64 NSIS kurulum paketi (-x64-setup.exe) üretimi
-pnpm tauri build
-```
-
----
-
-> *Bu rapor kamuya açık bibliyografik dizinlere (Crossref, OpenAlex, PubMed, DataCite) dayalı otomatik bir ön inceleme sinyalidir; kesin hüküm yerine geçmez.*
+Copyright (C) 2026 Meridian Suite Contributors.  
+Licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [LICENSE](./LICENSE) for details.
