@@ -1,0 +1,37 @@
+[package]
+name = "citecheck"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+authors = ["Meridian Suite Contributors"]
+description = "CiteCheck - local, evidence-based reference and citation checker"
+
+[lib]
+name = "citecheck_lib"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[[bin]]
+name = "citecheck"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", default-features = false, features = ["wry", "common-controls-v6"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde.workspace = true
+serde_json.workspace = true
+citecheck-parser = { path = "../crates/parser" }
+citecheck-core = { path = "../crates/core-engine" }
+citecheck-providers = { path = "../crates/providers" }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"

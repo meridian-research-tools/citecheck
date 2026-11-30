@@ -1,0 +1,17 @@
+node_modules/
+dist/
+target/
+src-tauri/target/
+.cargo/
+src-tauri/.cargo/
+.env
+.env.*
+*.log
+*.exe
+*.msi
+*.msix
+*.zip
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
