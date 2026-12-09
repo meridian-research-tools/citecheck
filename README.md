@@ -13,6 +13,24 @@
 * **No Administrator rights required:** Installs cleanly in per-user (`currentUser`) mode.
 * **Clean uninstall:** Standard Windows *Apps & Features* removal (preserves user data by default).
 
+### Install via Package Managers
+
+**WinGet**
+```powershell
+winget install MeridianTools.CiteCheck
+```
+
+**Scoop**
+```powershell
+scoop bucket add meridian [https://github.com/meridian-research-tools/scoop-bucket](https://github.com/meridian-research-tools/scoop-bucket)
+scoop install meridian/citecheck
+```
+
+**Chocolatey**
+```powershell
+choco install citecheck
+```
+
 ## Security & Windows SmartScreen
 
 Because CiteCheck is an independent open-source project without a commercial code-signing certificate yet, Windows SmartScreen may show a *"Windows protected your PC"* prompt on first run. Click **More info** → **Run anyway** to continue.
