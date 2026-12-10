@@ -4,7 +4,20 @@
 [![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-green.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-lightgrey.svg)](https://github.com/meridian-research-tools/citecheck/releases/latest)
 
-**CiteCheck** is a lightweight, local-first desktop application for checking and verifying academic citations and references. Built with Tauri and Rust, it runs offline on your machine without uploading your manuscripts to external servers.
+A fast, local-first desktop reference and citation auditing app for Windows (x64), built with Tauri v2, Rust, Svelte 5, and TypeScript. Verify bibliographies and in-text citations locally with deterministic evidence, no accounts, and zero telemetry.
+
+Read-Only & Evidence-First: CiteCheck never edits your original > .docx, .md, .bib, or .ris files and never outputs a definitive
+"fake" verdict. Every status is a review signal (Verified, DOI Not Found, Metadata Mismatch, Retracted, Unverified, or In-Text / Reference Mismatch).
+
+## Key Features
+
+- Local-First & Read-Only: Parses .docx (footnotes and endnotes included), .md, .bib, .ris, and pasted text locally without modifying source files.
+- Zero Telemetry & Privacy: Full document text, file paths, and author identity stay on your device; only parsed DOI or   title/author/year queries go directly to open APIs.
+- Multi-Index Checks & Retractions: Deterministic checks via Crossref (with Retraction Watch), OpenAlex, PubMed, and DataCite with local SQLite cache (cache.sqlite) and optional Polite Pool email or OpenAlex API key.
+- Offline Cross-Check: Finds missing in-text citations, unused references, year mismatches, and duplicates in Offline Mode.
+- Evidence Inspector & CSL Styles: Top-bottom comparison with red diff highlights, one-click Google Scholar search, read-only edit reminders, CSL formatting (APA 7, IEEE, Vancouver, Elsevier, Springer), BibTeX/RIS, and HTML/MD/CSV/JSON reports.
+- Batch Folder & CLI: Scan folders of .docx or .md files in one run or use citecheck-cli for headless audits.
+- 11 OS Languages, Theme & Font: Auto-detects 11 OS languages (en, tr, fr, ru, pt, zh, ja, ko, fa with RTL, es, de; fallback en), separate Light and Dark buttons, and Small/Normal/Large font sizes.
 
 ## Download (Windows x64)
 
@@ -31,9 +44,12 @@ scoop install meridian/citecheck
 choco install citecheck
 ```
 
-## Security & Windows SmartScreen
+## Verification, Security & Checksums
 
-Because CiteCheck is an independent open-source project without a commercial code-signing certificate yet, Windows SmartScreen may show a *"Windows protected your PC"* prompt on first run. Click **More info** → **Run anyway** to continue.
+Unsigned Windows binaries may trigger a SmartScreen warning on first launch; verify release artifacts before running:
+
+- SHA-256 Checksums: Compare your downloaded .exe or .zip hash against the SHA-256 checksums published with the release.
+- VirusTotal Scan: Check the published VirusTotal report (67/68 in release notes) and match the file hash.
 
 * **SHA-256 (`CiteCheck_1.0.2_x64-setup.exe`):**
   `7F735CF28CD63A992CB89830B212733BA2C6DE084A1C41B13781F114D65EB996`
